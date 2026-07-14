@@ -1,0 +1,13 @@
+query_group,data_year,data_basis,principal_diagnosis,procedures,additional_filter,register_read,writes_to
+base_cohort,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,none,Info (Fallzahl) + Krankenhaus-Verteilung,base_year_info.csv; bedsize_ownership_by_year.csv
+mortality,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,Entlassungsgrund = 07 (death),Info + Krankenhaus-Verteilung,markers_cohort_prevalence.csv (marker=mortality); mortality_bedsize_ownership_by_year.csv
+reoperation,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,weitere Prozedur = 5-983,Info + Krankenhaus-Verteilung,markers_cohort_prevalence.csv; markers_bedsize_ownership_by_year.csv (marker=reoperation)
+intensive_care,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,Intensivfaelle = mit,Info + Krankenhaus-Verteilung,markers_cohort_prevalence.csv; markers_bedsize_ownership_by_year.csv (marker=icu)
+ventilation_ge24h,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,Beatmungsstunden von = 24,Info + Krankenhaus-Verteilung,markers_cohort_prevalence.csv; markers_bedsize_ownership_by_year.csv (marker=vent_ge24h)
+ventilation_ge96h,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,Beatmungsstunden von = 96,Info,markers_cohort_prevalence.csv (marker=vent_ge96h)
+tracheostomy,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,weitere Prozedur = 5-311.* and 5-312.* (all leaves),Info,markers_cohort_prevalence.csv (marker=tracheostomy)
+transfusion,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,weitere Prozedur = 8-800.* (all leaves),Info,markers_cohort_prevalence.csv (marker=transfusion)
+csf_external_drainage,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,weitere Prozedur = 5-022.* (all leaves),Info,markers_cohort_prevalence.csv (marker=csf_evd)
+csf_shunt,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,weitere Prozedur = 5-023.* (all leaves),Info,markers_cohort_prevalence.csv (marker=csf_shunt)
+federal_state,2019-2024,DRG YYYY grouped YYYY+1,D32.0,5-015.3 OR 5-015.4,Bundesland = each of the 16 states,Info (Fallzahl),bundesland_by_year.csv
+population_denominator,2022,Destatis Fortschreibung des Bevoelkerungsstandes (31 Dec 2022; Zensus 2011 basis),n/a,n/a,resident population per federal state,GENESIS table 12411,population_denominator.csv
